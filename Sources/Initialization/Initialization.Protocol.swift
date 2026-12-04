@@ -10,5 +10,5 @@ extension Initialization {
     }
 }
 
-@available(*, deprecated, renamed: "Initialization.Protocol")
+@available(*, deprecated, message: "rewrite: Initialization.`Protocol`")
 public typealias Initializing = Initialization.`Protocol`
