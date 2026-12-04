@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture {
 
-    public struct Zero: Initializing {
+    public struct Zero: Initialization.`Protocol` {
         public init() {}
     }
 }

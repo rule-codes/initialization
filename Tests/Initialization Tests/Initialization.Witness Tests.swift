@@ -14,7 +14,7 @@ extension `Initialization.Witness Tests`.`Initializer witnesses preserve produce
 
     @Suite struct `Fallible initializer witnesses propagate their declared errors` {}
 
-    @Suite struct `Initializer witnesses and protocol aliases support custom and noncopyable producers` {}
+    @Suite struct `Initializer witnesses support custom and noncopyable producers` {}
 }
 
 extension `Initialization.Witness Tests`.`Initializer witnesses preserve produced values and typed failures`.`Infallible initializer witnesses produce reusable values and remain copyable` {
@@ -58,7 +58,7 @@ extension `Initialization.Witness Tests`.`Initializer witnesses preserve produce
     }
 }
 
-extension `Initialization.Witness Tests`.`Initializer witnesses preserve produced values and typed failures`.`Initializer witnesses and protocol aliases support custom and noncopyable producers` {
+extension `Initialization.Witness Tests`.`Initializer witnesses preserve produced values and typed failures`.`Initializer witnesses support custom and noncopyable producers` {
 
     @Test
     func `the witness type-erases a conforming factory`() {
@@ -67,15 +67,15 @@ extension `Initialization.Witness Tests`.`Initializer witnesses preserve produce
     }
 
     @Test
-    func `a custom Initializing conformer produces through the gerund-aliased protocol`() {
-        func run<I: Initializing>(_ factory: borrowing I) throws(I.Failure) -> I.Element {
+    func `a custom Initialization.Protocol conformer produces through the generic protocol`() {
+        func run<I: Initialization.`Protocol`>(_ factory: borrowing I) throws(I.Failure) -> I.Element {
             try factory.make()
         }
         #expect(run(Fixture.Zero()) == 0)
     }
 
     @Test
-    func `a custom Initializing conformer produces a move-only Element`() {
+    func `a custom Initialization.Protocol conformer produces a move-only Element`() {
         let factory = Fixture.Unique.Factory()
         let made = factory.make()
         #expect(made.count == 0)

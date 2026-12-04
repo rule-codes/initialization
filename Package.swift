@@ -13,8 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Initialization", targets: ["Initialization"]),
-
-        .library(name: "Initialization Foundation Integration", targets: ["Initialization Foundation Integration"]),
         .library(name: "Initialization Test Support", targets: ["Initialization Test Support"]),
     ],
     dependencies: [],
@@ -25,13 +23,6 @@ let package = Package(
             path: "Sources/Initialization"
         ),
 
-        .target(
-            name: "Initialization Foundation Integration",
-            dependencies: [
-                .target(name: "Initialization")
-            ],
-            path: "Sources/Initialization Foundation Integration"
-        ),
         .target(
             name: "Initialization Test Support",
             dependencies: [

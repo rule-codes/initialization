@@ -1,6 +1,6 @@
 # initialization
 
-Use this package when generic code has to make a value from nothing: either from its type alone, via `Initiable` (a type you can build with no arguments, including `~Copyable` types and types whose `init()` throws a typed error), or from a value that makes elements on request, via `Initialization.Protocol` (also spelled `Initializing`), with `Initialization.Witness<Element, Failure>` as its closure-backed, copyable form. Start from `Initiable` when the type itself knows how to start; start from `Initialization.Witness<Element, Failure>` when the way of making a value has to be passed around or stored.
+Use this package when generic code has to make a value from nothing: either from its type alone, via `Initiable` (a type you can build with no arguments, including `~Copyable` types and types whose `init()` throws a typed error), or from a value that makes elements on request, via `Initialization.Protocol`, with `Initialization.Witness<Element, Failure>` as its closure-backed, copyable form. Start from `Initiable` when the type itself knows how to start; start from `Initialization.Witness<Element, Failure>` when the way of making a value has to be passed around or stored.
 
 ## Laws
 

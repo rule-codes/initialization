@@ -13,13 +13,13 @@ extension `Initialization.Protocol Tests` {
     }
 }
 
-private struct Fixture: Initializing {}
+private struct Fixture: Initialization.`Protocol` {}
 
 extension Fixture {
     func make() -> Int { 0 }
 }
 
-private func produce<Producer: Initializing>(_ producer: Producer) -> Producer.Element
+private func produce<Producer: Initialization.`Protocol`>(_ producer: Producer) -> Producer.Element
 where Producer.Failure == Never {
     producer.make()
 }
