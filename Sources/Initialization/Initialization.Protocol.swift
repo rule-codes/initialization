@@ -9,3 +9,6 @@ extension Initialization {
         borrowing func make() throws(Failure) -> Element
     }
 }
+
+@available(*, deprecated, renamed: "Initialization.Protocol")
+public typealias Initializing = Initialization.`Protocol`
