@@ -29,7 +29,7 @@ extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnes
     func `the bridge witness produces a fresh empty value on each call`() {
         let witness = Fixture.Bag.initializer
         var made = witness.make()
-        made.append(1)
+        made.append("a")
 
         #expect(witness.make().elements.isEmpty)
     }

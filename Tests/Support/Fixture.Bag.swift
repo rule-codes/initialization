@@ -4,7 +4,7 @@ extension Fixture {
 
     public struct Bag: Initiable, Equatable {
 
-        public var elements: [Int]
+        public var elements: [String]
 
         public init() {
             self.elements = []
@@ -14,7 +14,7 @@ extension Fixture {
 
 extension Fixture.Bag {
 
-    public mutating func append(_ element: Int) {
+    public mutating func append(_ element: String) {
         elements.append(element)
     }
 }

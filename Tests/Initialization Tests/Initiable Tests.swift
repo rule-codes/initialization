@@ -55,9 +55,9 @@ extension `Initiable Tests`.`Initiable values construct empty instances through 
     func `a growable discipline starts empty then grows via its own mutation`() {
         var bag: Fixture.Bag = Fixture.make()
         #expect(bag.elements.isEmpty)
-        bag.append(1)
-        bag.append(2)
-        #expect(bag.elements == [1, 2])
+        bag.append("a")
+        bag.append("b")
+        #expect(bag.elements == ["a", "b"])
     }
 }
 
