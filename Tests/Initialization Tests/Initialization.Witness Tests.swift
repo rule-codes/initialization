@@ -56,6 +56,14 @@ extension `Initialization.Witness Tests`.`Initializer witnesses preserve produce
             try witness.make()
         }
     }
+
+    @Test
+    func `a witness erased from a witness keeps its typed error`() {
+        let erased = Initialization.Witness(Fixture.Fallible.initializer)
+        #expect(throws: Fixture.Fallible.Failure.refused) {
+            try erased.make()
+        }
+    }
 }
 
 extension `Initialization.Witness Tests`.`Initializer witnesses preserve produced values and typed failures`.`Initializer witnesses support custom and noncopyable producers` {
