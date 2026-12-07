@@ -1,15 +1,15 @@
 import Initialization_Test_Support
 import Testing
 
-enum `Initiable.Bridge Tests` {}
+enum `Initialization.Protocol.Bridge Tests` {}
 
-extension `Initiable.Bridge Tests` {
+extension `Initialization.Protocol.Bridge Tests` {
     @Suite
-    struct `Initiable bridges produce initializer witnesses with preserved failure types` {
+    struct `Conformers produce witnesses that keep their failure types` {
     }
 }
 
-extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnesses with preserved failure types` {
+extension `Initialization.Protocol.Bridge Tests`.`Conformers produce witnesses that keep their failure types` {
     @Suite struct `Initializer witness bridges construct fresh empty values` {}
 
     @Suite struct `Fallible initialization preserves typed errors through factories and witnesses` {}
@@ -17,10 +17,10 @@ extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnes
     @Suite struct `No initializer witness bridge integration cases are defined` {}
 }
 
-extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnesses with preserved failure types`.`Initializer witness bridges construct fresh empty values` {
+extension `Initialization.Protocol.Bridge Tests`.`Conformers produce witnesses that keep their failure types`.`Initializer witness bridges construct fresh empty values` {
 
     @Test
-    func `a Copyable Initiable yields a canonical initializer witness`() {
+    func `a Copyable Initialization.Protocol conformer yields a canonical initializer witness`() {
         let witness = Fixture.Empty.initializer
         #expect(witness.make() == Fixture.Empty())
     }
@@ -35,7 +35,7 @@ extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnes
     }
 }
 
-extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnesses with preserved failure types`.`Fallible initialization preserves typed errors through factories and witnesses` {
+extension `Initialization.Protocol.Bridge Tests`.`Conformers produce witnesses that keep their failure types`.`Fallible initialization preserves typed errors through factories and witnesses` {
 
     @Test
     func `a fallible conformer requires try and surfaces its typed error`() {
@@ -52,7 +52,7 @@ extension `Initiable.Bridge Tests`.`Initiable bridges produce initializer witnes
     }
 
     @Test
-    func `a fallible Initiable's initializer witness propagates the typed error`() {
+    func `a fallible Initialization.Protocol conformer's initializer witness propagates the typed error`() {
         let witness = Fixture.Fallible.initializer
         #expect(throws: Fixture.Fallible.Failure.refused) {
             try witness.make()

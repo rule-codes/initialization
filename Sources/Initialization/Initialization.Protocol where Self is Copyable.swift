@@ -1,4 +1,4 @@
-extension Initiable where Self: Copyable {
+extension Initialization.`Protocol` where Self: Copyable {
 
     @inlinable
     public static var initializer: Initialization.Witness<Self, Failure> {

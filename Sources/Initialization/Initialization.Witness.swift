@@ -2,9 +2,9 @@ extension Initialization {
 
     /// A type-erased initializer: it holds its source in an existential, whose inline buffer of three words keeps a
     /// small source (a closure, or a conformer of up to three words) off the heap.
-    public struct Witness<Element, Failure: Swift::Error>: Initialization.`Protocol` {
+    public struct Witness<Element, Failure: Swift::Error>: Initialization.Source {
         @usableFromInline
-        internal let _source: any Initialization.`Protocol`<Element, Failure>
+        internal let _source: any Initialization.Source<Element, Failure>
 
         @inlinable
         public init(_ make: @escaping () throws(Failure) -> Element) {
@@ -25,7 +25,7 @@ extension Initialization.Witness {
 
     /// Erases `source`; a witness given as its own source is taken as it is, not wrapped again.
     @inlinable
-    public init<Source: Initialization.`Protocol`>(_ source: Source)
+    public init<Source: Initialization.Source>(_ source: Source)
     where Source.Element == Element, Source.Failure == Failure {
         if let witness = source as? Self {
             self = witness

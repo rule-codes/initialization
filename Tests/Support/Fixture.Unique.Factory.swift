@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture.Unique {
 
-    public struct Factory: Initialization.`Protocol` {
+    public struct Factory: Initialization.Source {
         public init() {}
     }
 }

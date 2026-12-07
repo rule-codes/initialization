@@ -75,15 +75,15 @@ extension `Initialization.Witness Tests`.`Initializer witnesses preserve produce
     }
 
     @Test
-    func `a custom Initialization.Protocol conformer produces through the generic protocol`() {
-        func run<I: Initialization.`Protocol`>(_ factory: borrowing I) throws(I.Failure) -> I.Element {
+    func `a custom Initialization.Source conformer produces through the generic protocol`() {
+        func run<I: Initialization.Source>(_ factory: borrowing I) throws(I.Failure) -> I.Element {
             try factory.make()
         }
         #expect(run(Fixture.Zero()) == 0)
     }
 
     @Test
-    func `a custom Initialization.Protocol conformer produces a move-only Element`() {
+    func `a custom Initialization.Source conformer produces a move-only Element`() {
         let factory = Fixture.Unique.Factory()
         let made = factory.make()
         #expect(made.count == 0)

@@ -2,7 +2,7 @@ extension Initialization.Witness {
 
     /// A closure as a source of a witness: two words, held in the existential's inline buffer.
     @usableFromInline
-    internal struct Closure: Initialization.`Protocol` {
+    internal struct Closure: Initialization.Source {
         @usableFromInline
         internal let _make: () throws(Failure) -> Element
 

@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture {
 
-    public struct Unique: ~Copyable, Initiable {
+    public struct Unique: ~Copyable, Initialization.`Protocol` {
 
         public var count: Int
 

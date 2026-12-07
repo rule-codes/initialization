@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture {
 
-    public struct Fallible: Initiable, Equatable {
+    public struct Fallible: Initialization.`Protocol`, Equatable {
 
         public init() throws(Failure) {
             throw .refused

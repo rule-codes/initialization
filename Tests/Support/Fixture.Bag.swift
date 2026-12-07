@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture {
 
-    public struct Bag: Initiable, Equatable {
+    public struct Bag: Initialization.`Protocol`, Equatable {
 
         public var elements: [String]
 

@@ -2,7 +2,7 @@ public import Initialization
 
 extension Fixture {
 
-    public struct Empty: Initiable, Equatable {
+    public struct Empty: Initialization.`Protocol`, Equatable {
 
         public var count: Int
 
