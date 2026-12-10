@@ -29,3 +29,9 @@ Class: atom.
 ### Initialization_Test_Support
 
 - `Initialization.Laws` (enum)
+
+## Laws
+
+- `Initialization.Laws.determinism(_:observe:)`
+- `Initialization.Laws.emptiness(_:)`
+- `Initialization.Laws.independence(_:after:observe:)`
